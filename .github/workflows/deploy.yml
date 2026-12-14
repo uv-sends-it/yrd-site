@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: [Refresh DBV calendar]
+    types: [completed]
+    branches: [main]
   schedule:
     # Daily refresh, around 8-9am in Melbourne depending on daylight saving.
     - cron: "0 22 * * *"
@@ -19,11 +23,14 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       TZ: Australia/Melbourne
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -49,6 +56,9 @@ jobs:
 
       - name: Build for yarrariverdragons.com.au
         run: npm run build
+
+      - name: Check site links and icons
+        run: npm run check:site
 
       - name: Verify root-domain build
         run: |

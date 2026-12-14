@@ -13,22 +13,29 @@
     <header class="chatbot__header">
       <div>
         <strong id="yrd-chat-title">Ask YRD</strong>
-        <span>Quick answers for new paddlers</span>
+        <span>Help for new paddlers and members</span>
       </div>
       <button class="chatbot__close" type="button" aria-label="Close chat" data-chat-close>&times;</button>
     </header>
 
     <div class="chatbot__messages" aria-live="polite" aria-relevant="additions text" data-chat-messages>
       <div class="chat-message chat-message--bot">
-        Hi! Ask me anything about trying dragon boating.
+        Hi! Ask about trying dragon boating, membership or the next regatta.
       </div>
     </div>
 
     <div class="chatbot__quick" data-chat-quick>
+      {% if page.url == '/membership/' or page.url == '/members/' %}
+      <button type="button" data-chat-prompt="My Dragon Pass is expiring. What next?">My pass is expiring</button>
+      <button type="button" data-chat-prompt="I have paid for membership. What next?">I've just joined</button>
+      <button type="button" data-chat-prompt="Where do I RSVP?">Training RSVP</button>
+      <button type="button" data-chat-prompt="When is the next regatta?">Race dates</button>
+      {% else %}
       <button type="button" data-chat-prompt="I don't know how to swim. What should I do?">I can't swim</button>
       <button type="button" data-chat-prompt="How do I sign up?">How do I sign up?</button>
       <button type="button" data-chat-prompt="Can I just rock up?">Can I just rock up?</button>
       <button type="button" data-chat-prompt="What should I bring?">What should I bring?</button>
+      {% endif %}
     </div>
 
     <form class="chatbot__ask" data-chat-form>

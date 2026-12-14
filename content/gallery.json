@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "crew-in-time",
+      "type": "image",
+      "src": "/assets/photo-about.jpg",
+      "width": 2048,
+      "height": 1365,
+      "title": "One crew, one rhythm",
+      "alt": "Yarra River Dragons paddlers moving their paddles together beside the Docklands marina.",
+      "caption": "A closer look at the crew on the water."
+    },
+    {
+      "id": "paddling-together",
+      "type": "image",
+      "src": "/assets/photo-hero-2.jpg",
+      "width": 1921,
+      "height": 1278,
+      "title": "Together on the water",
+      "alt": "A dragon boat crew paddling towards the camera with the Docklands waterfront behind them.",
+      "caption": "Every paddle helps move the boat."
+    },
+    {
+      "id": "race-day-crew",
+      "type": "image",
+      "src": "/assets/photo-hero-4.jpg",
+      "width": 1920,
+      "height": 1059,
+      "title": "Race-day energy",
+      "alt": "Yarra River Dragons in red and black paddling a race boat past trees beside the water.",
+      "caption": "The crew in red and black."
+    }
+  ],
+  "social": [
+    {
+      "id": "pumped-and-ready",
+      "provider": "instagram",
+      "url": "https://www.instagram.com/reel/CrNx2a7ubNH/",
+      "title": "Pumped and ready to go",
+      "description": "A public reel from the YRD crew archive.",
+      "publishedDate": "2023-04-19",
+      "verifiedDate": "2026-12-14",
+      "author": "yarrariverdragons"
+    }
+  ]
+}

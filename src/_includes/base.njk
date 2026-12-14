@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ seoTitle or (title + " — " + site.clubName) }}</title>
   <meta name="description" content="{{ description or site.tagline }}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="{{ 'noindex, follow' if noindex else 'index, follow, max-image-preview:large' }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.clubName }}">
   <meta property="og:locale" content="en_AU">
   <meta property="og:title" content="{{ seoTitle or (title + " — " + site.clubName) }}">
   <meta property="og:description" content="{{ description or site.tagline }}">
-  <meta property="og:url" content="{{ site.canonicalUrl }}{{ page.url }}">
+  <meta property="og:url" content="{{ site.canonicalUrl }}{{ canonicalPath or page.url }}">
   <meta property="og:image" content="{{ site.canonicalUrl }}/assets/photo-hero-4.jpg">
   <meta property="og:image:alt" content="Yarra River Dragons team paddling together in Melbourne">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,7 @@
         "logo": "{{ site.canonicalUrl }}/assets/yrd-logo.png",
         "image": "{{ site.canonicalUrl }}/assets/photo-hero-4.jpg",
         "email": "{{ site.email }}",
-        "sameAs": ["https://www.instagram.com/{{ site.instagramHandle }}/"],
+        "sameAs": ["https://www.instagram.com/{{ site.instagramHandle }}/", "{{ site.facebookPageUrl }}"],
         "location": {
           "@type": "Place",
           "name": "Community Boating Hub",
@@ -69,13 +69,16 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <meta name="theme-color" content="#af1b23">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="canonical" href="{{ site.canonicalUrl }}{{ page.url }}">
+  <link rel="canonical" href="{{ site.canonicalUrl }}{{ canonicalPath or page.url }}">
   <link rel="alternate" type="text/calendar" title="{{ site.clubName }} public events" href="{{ site.calendarPublicFeedUrl }}">
   {% if site.umamiWebsiteId %}
   <script defer src="{{ site.umamiScriptUrl }}" data-website-id="{{ site.umamiWebsiteId }}"></script>
   {% endif %}
   <link rel="stylesheet" href="{{ '/css/main.css' | url }}">
   <link rel="stylesheet" href="{{ '/assets/chat.css' | url }}">
+  {% for stylesheet in extraStyles %}
+  <link rel="stylesheet" href="{{ stylesheet | url }}">
+  {% endfor %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -112,10 +115,12 @@
   <main id="main-content">
     {{ content | safe }}
   </main>
-  <a class="mobile-join-cta" href="{{ site.dragonPassUrl }}" target="_blank" rel="noopener" data-mobile-join-cta>
+  {% if not hideMobileJoinCta %}
+  <a class="mobile-join-cta" href="{{ site.dragonPassUrl }}" target="_blank" rel="noopener" data-mobile-join-cta data-registration-kind="trial">
     <span>Try dragon boating free</span>
     <span aria-hidden="true">&rarr;</span>
   </a>
+  {% endif %}
   {% include "chat.njk" %}
   {% include "footer.njk" %}
   <script>
@@ -145,10 +150,23 @@
     var mobileJoinCta = document.querySelector("[data-mobile-join-cta]");
     var hero = document.querySelector(".hero");
     if (mobileJoinCta && hero && "IntersectionObserver" in window) {
+      var heroVisible = true;
+      var footerVisible = false;
+      function updateJoinCta() {
+        mobileJoinCta.classList.toggle("is-visible", !heroVisible && !footerVisible);
+      }
       var heroObserver = new IntersectionObserver(function (entries) {
-        mobileJoinCta.classList.toggle("is-visible", !entries[0].isIntersecting);
+        heroVisible = entries[0].isIntersecting;
+        updateJoinCta();
       }, { threshold: 0 });
       heroObserver.observe(hero);
+      var footer = document.querySelector(".footer");
+      if (footer) {
+        new IntersectionObserver(function (entries) {
+          footerVisible = entries[0].isIntersecting;
+          updateJoinCta();
+        }, { threshold: 0 }).observe(footer);
+      }
     }
 
     var strokeEls = document.querySelectorAll("[data-stroke-rate]");
@@ -161,5 +179,8 @@
   </script>
   <script src="{{ '/assets/analytics.js' | url }}"></script>
   <script type="module" src="{{ '/assets/chat.js' | url }}"></script>
+  {% for script in extraScripts %}
+  <script defer src="{{ script | url }}"></script>
+  {% endfor %}
 </body>
 </html>

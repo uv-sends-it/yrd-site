@@ -5,7 +5,7 @@ const routes = [
   ["/about/", "About"],
   ["/join/", "Join Us"],
   ["/gallery/", "Gallery"],
-  ["/members/", "Members"],
+  ["/membership/", "Membership"],
   ["/contact-us/", "Contact Us"],
 ];
 
@@ -93,7 +93,7 @@ test("newsletter and sponsors are not exposed in the public navigation/content",
   await expect(page.getByRole("heading", { name: "Our sponsors" })).toHaveCount(0);
 });
 
-test("home shows the Saturday schedule once", async ({ page }) => {
+test("home directs visitors to TeamApp when no training time is verified", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("Check TeamApp", { exact: false }).first()).toBeVisible();
 });

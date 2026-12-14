@@ -1,125 +1,178 @@
 ---
 title: Membership & Next Steps
 seoTitle: After Your Dragon Pass | Membership & New Member Guide | YRD
-description: Finished your Dragon Pass or just joined Yarra River Dragons? Find membership options, TeamApp steps, club communications and regatta information.
+description: Join or renew your Yarra River Dragons membership, find your club channels and explore upcoming DBV regattas.
 layout: base.njk
 permalink: /membership/
+extraStyles:
+  - /css/membership.css
+hideMobileJoinCta: true
 ---
 {% import "icon.njk" as ic %}
-<section class="hero" style="background-image: url('{{ '/assets/photo-hero-2.jpg' | url }}');">
+{% macro teamAppMark() %}
+  <img src="{{ (site.teamAppLogoUrl or '/assets/teamapp-logo.png') | url }}" alt="" width="32" height="32">
+{% endmacro %}
+{% macro facebookMark() %}
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path fill="#fff" d="M13.6 20v-7h2.3l.35-2.75H13.6V8.5c0-.8.22-1.34 1.35-1.34h1.44V4.7a19 19 0 0 0-2.1-.11c-2.08 0-3.5 1.27-3.5 3.6v2.06H8.45V13h2.34v7z"/></svg>
+{% endmacro %}
+<section class="hero membership-hero" style="background-image: url('{{ '/assets/photo-hero-2.jpg' | url }}');">
   <div class="hero__inner">
     <span class="eyebrow mono-label">Your YRD journey</span>
     <h1 class="hero__title">Keep paddling.</h1>
     <span class="brush">Stay with the crew.</span>
-    <p class="hero__lead">Finishing your Dragon Pass or just joined? You're in the right place. Here's what happens next.</p>
+    <p class="hero__lead">From your first month to your next race. Find your next step here.</p>
     <div class="hero__ctas">
       <a class="btn btn--primary" href="#dragon-pass">Finishing my Dragon Pass {{ ic.icon("arrow-right", 16) }}</a>
-      <a class="btn btn--ghost" href="#new-member">I've already joined {{ ic.icon("arrow-right", 16) }}</a>
+      <a class="btn btn--ghost" href="#member-actions">I'm already a member {{ ic.icon("arrow-right", 16) }}</a>
     </div>
   </div>
 </section>
 
-<section class="section section--surface" id="dragon-pass">
+<section class="section member-hub" id="member-actions" aria-labelledby="member-hub-title">
   <div class="container">
-    <div class="divider mono-label">{{ ic.icon("sailboat", 16) }} Your journey</div>
-    <h2>From your first paddle to the crew.</h2>
-    <p style="max-width:620px">Four simple steps. Already a member? Jump straight to step 3.</p>
-    <ol style="list-style:none; padding:0; margin:2rem 0; display:grid; gap:1rem">
-      <li style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:1rem; align-items:start; position:relative">
-        <div style="background:#b21f2d; color:#fff; border-radius:18px; min-height:64px; display:grid; place-items:center; font-size:1.75rem" aria-hidden="true">🚣</div>
-        <div style="background:var(--surface,#fff); border:1px solid var(--border,#ddd); border-radius:18px; padding:1.25rem">
-          <span class="mono-label" style="color:var(--red)">01 · Try it free</span>
-          <h3 style="margin:.35rem 0">Your Dragon Pass</h3>
-          <p>Enjoy a month on the water. Meet the crew and see if dragon boating is for you.</p>
-          <a href="{{ '/join/' | url }}">How the free trial works {{ ic.icon("arrow-right",16) }}</a>
-        </div>
+    <div class="divider mono-label">{{ ic.icon("sailboat", 16) }} Your next paddle</div>
+    <h2 id="member-hub-title">Your club, in a few taps.</h2>
+    <p class="member-intro">Already joined? Start here.</p>
+    <div class="member-actions">
+      <a class="member-action member-action--primary" href="{{ site.teamAppUrl }}" target="_blank" rel="noopener noreferrer">
+        <span class="member-mark member-mark--teamapp" aria-hidden="true">{{ teamAppMark() }}</span>
+        <span class="member-action__copy"><strong>RSVP in TeamApp</strong><span>Training, club events and the latest plans.</span></span>
+        {{ ic.icon("arrow-right", 20) }}
+      </a>
+      <a class="member-action" href="{{ site.dragonPassUrl }}" target="_blank" rel="noopener noreferrer" data-registration-kind="membership">
+        <span class="member-mark" aria-hidden="true">{{ ic.icon("heart", 24) }}</span>
+        <span class="member-action__copy"><strong>Join or renew</strong><span>See your membership options.</span></span>
+        {{ ic.icon("arrow-right", 20) }}
+      </a>
+      <a class="member-action" href="{{ site.calendarSubscriptionHelpUrl }}" target="_blank" rel="noopener noreferrer" data-track="member_calendar_help_clicked">
+        <span class="member-mark" aria-hidden="true">{{ ic.icon("calendar-event", 24) }}</span>
+        <span class="member-action__copy"><strong>Add to your calendar</strong><span>Follow your TeamApp events on your phone.</span></span>
+        {{ ic.icon("arrow-right", 20) }}
+      </a>
+    </div>
+    <div class="member-quick-links">
+      <a href="{{ site.facebookGroupUrl }}" target="_blank" rel="noopener noreferrer"><span class="member-quick-links__facebook" aria-hidden="true">{{ facebookMark() }}</span>Join the Facebook group {{ ic.icon("arrow-right", 16) }}</a>
+      <a href="mailto:{{ site.memberEmail }}">{{ ic.icon("mail", 20) }} Email the member team {{ ic.icon("arrow-right", 16) }}</a>
+    </div>
+    <p class="member-calendar-note">{{ club.calendarHelp }}</p>
+  </div>
+</section>
+
+<section class="section section--surface" id="dragon-pass" aria-labelledby="member-journey-title">
+  <div class="container">
+    <div class="divider mono-label">{{ ic.icon("heart", 16) }} Your next step</div>
+    <h2 id="member-journey-title">From your first paddle to the crew.</h2>
+    <p class="member-intro">Four steps. A whole crew to help.</p>
+    <ol class="member-journey">
+      <li class="member-journey__step">
+        <span class="member-journey__number" aria-hidden="true">01</span>
+        <span class="member-journey__emoji" aria-hidden="true">🚣</span>
+        <h3>Try it free</h3>
+        <p>{{ club.trial.summary }}</p>
+        <a href="{{ '/join/' | url }}">Start your Dragon Pass {{ ic.icon("arrow-right", 16) }}</a>
       </li>
-      <li style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:1rem; align-items:start">
-        <div style="background:#b21f2d; color:#fff; border-radius:18px; min-height:64px; display:grid; place-items:center; font-size:1.75rem" aria-hidden="true">❤️</div>
-        <div style="background:var(--surface,#fff); border:1px solid var(--border,#ddd); border-radius:18px; padding:1.25rem">
-          <span class="mono-label" style="color:var(--red)">02 · Stay with us</span>
-          <h3 style="margin:.35rem 0">Become a member</h3>
-          <p>Had fun? Choose your membership and register online. You'll see the options and fees before signing up.</p>
-          <div style="display:flex;gap:.75rem;align-items:center;margin:1rem 0"><span aria-hidden="true" style="width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADMAAAA4CAMAAABnuDDbAAAAYFBMVEWYscna4+trjrEiVorn7fLh6O/y9fhLdqAJQnwAKWwAOHVqk7SDoL21x9gAO3e1zdsASmgALW0zZpmhs9GwwtQAAP9qf7R/n8CasskAADx/f3+8ytwAAAD9/f4AOnezxddpf105AAAAIHRSTlP77v7/YZUa/v8kWQb7qZAWB/8FEswBBf+6FQJJAP7//JagkMYAAAL9SURBVHjalVaJlpswDJTkE5bs0e0ebQP6/7/syAZiWDYteoAN8VjS6HDousoDj/ckrAvpCEOjnsWwc+kkhtM0ZeFzemiaJj5pG4kTWtcy2fVPDkZq9ueMLf4D00IoT1NSPoExQiCZzugZC4jO2eYMI6cwKuqSCp+ybRxFx3O8mXn3Y0pKZ/MaDic9hynBGM5gfrBlZ271cJN3e0z0wcfIo2rilgl5cd9hPJkorxzdAnqroy0mEnnvLz+V+ZjmFvP0XjAX8uXtOHfY3Eo8Yk2EDyEaBmqiYd55WwOghEbJZGzCreDDTxLb3jCDYeK123ifnSBYWE4WAMcszrkpc6yYTzJvQlx6CNGAZM5TvV1N7PKcxM8c+IQOkBMvGpLk6VicqXk1PV5z/VB7G4Iq66JZTZXEcCoEusaLpPrdCSxwrFC6rCLVdZ7FXEocKYKLwLfNcrOvI0v15UPR6EAcXQSMf7pv7B8bO4t1alwXoltFrSBFWW4WiAaLJIlacAIMnfltJU/DxlZhUPBKNQkiqZeJ+GZ8qhHZ7YLe739TEC4gfw2p9hksR4nLDJoaBmAdmz/xAhUl3+Y84JRAvsO5taUjoVhCWYn4eKqu/ZgTgeAbWZT2JKJnhaelfgKZfQvGzHNbP7JZBt1l77m2vZkZVauaPXdVB3NFrP2AUYXBTlE1BLKUaLFtTjikcOg2fccH0L3+XpsND9XECl4Mu2EiMDIHI619A63KmQYE8aDHP/0BxiFNcna0P0r0m57YAUPDC9Kd92fj3BcP++iFGZ6c6fEP0YPnO395QnzaYyI8VcWl5Vkn7RzZ8gUDqhMNgriQI7KpoLmRDISaF02TO8Tgt8Ir3LZOzeqU0NeQfM6Cd4R5SWQKgEAtQESn0vxRy2k4xChqAJLKNd/tC0K9x7x63xxViNVAeDYHWPD+a3yuN6I/Cof00Rxz35yn/q7EI8ySRNdfPQaMHcYek67bLtljusfu2j/2uG3snh97jP3zPcxbh41xv/V991xue+23iv4ClOzx6K7ODzgAAAAASUVORK5CYII=" alt="" width="28" height="28" style="width:28px;height:28px;object-fit:contain;display:block"></span><p style="margin:0">Your membership includes registration with <a href="https://www.dragonboatvictoria.com.au/" target="_blank" rel="noopener noreferrer">Dragon Boat Victoria</a>.</p></div>
-          <a class="btn btn--primary" href="{{ site.dragonPassUrl }}" target="_blank" rel="noopener noreferrer">Explore membership options {{ ic.icon("arrow-right",16) }}</a>
-        </div>
+      <li class="member-journey__step">
+        <span class="member-journey__number" aria-hidden="true">02</span>
+        <span class="member-journey__emoji" aria-hidden="true">❤️</span>
+        <h3>Become a member</h3>
+        <p>{{ club.membership.summary }}</p>
+        <a href="{{ site.dragonPassUrl }}" target="_blank" rel="noopener noreferrer" data-registration-kind="membership">Choose a membership {{ ic.icon("arrow-right", 16) }}</a>
       </li>
-      <li id="new-member" style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:1rem; align-items:start">
-        <div style="background:#b21f2d; color:#fff; border-radius:18px; min-height:64px; display:grid; place-items:center; font-size:1.75rem" aria-hidden="true">📱</div>
-        <div style="background:var(--surface,#fff); border:1px solid var(--border,#ddd); border-radius:18px; padding:1.25rem">
-          <span class="mono-label" style="color:var(--red)">03 · Get connected</span>
-          <h3 style="margin:.35rem 0">Join the club channels</h3>
-          <div style="display:grid; gap:.8rem; margin-top:1rem">
-            <div style="display:flex; gap:.75rem; align-items:start"><span aria-hidden="true" style="width:28px;height:28px;flex:0 0 28px;border-radius:8px;background:#b21f2d;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.06em">TA</span><div><strong>TeamApp</strong><p style="margin:.15rem 0">Join <a href="{{ site.teamAppUrl }}" target="_blank" rel="noopener noreferrer">YRD on TeamApp</a> and request the Paddlers group after paid registration.</p></div></div>
-            <div style="display:flex; gap:.75rem; align-items:start"><span aria-hidden="true" style="width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#b21f2d;display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><strong>Your inbox</strong><p style="margin:.15rem 0">Look out for regatta plans and club news at your registered email address.</p></div></div>
-            <div style="display:flex; gap:.75rem; align-items:start"><span aria-hidden="true" style="width:28px;height:28px;flex:0 0 28px;display:block"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#b21f2d"/><path fill="#fff" d="M13.6 20v-7h2.3l.35-2.75H13.6V8.5c0-.8.22-1.34 1.35-1.34h1.44V4.7a19 19 0 0 0-2.1-.11c-2.08 0-3.5 1.27-3.5 3.6v2.06H8.45V13h2.34v7z"/></svg></span><div><strong>Facebook group</strong><p style="margin:.15rem 0">Join the <a href="https://www.facebook.com/share/1Fw7mLLMQN/" target="_blank" rel="noopener noreferrer">YRD Facebook group</a> for crew moments and updates.</p></div></div>
-          </div>
-        </div>
+      <li class="member-journey__step">
+        <span class="member-journey__number" aria-hidden="true">03</span>
+        <span class="member-journey__emoji" aria-hidden="true">📱</span>
+        <h3>Get connected</h3>
+        <p>{{ club.trial.access }}</p>
+        <a href="#club-channels">Find your club channels {{ ic.icon("arrow-right", 16) }}</a>
       </li>
-      <li style="display:grid; grid-template-columns:64px minmax(0,1fr); gap:1rem; align-items:start">
-        <div style="background:#b21f2d; color:#fff; border-radius:18px; min-height:64px; display:grid; place-items:center; font-size:1.75rem" aria-hidden="true">📅</div>
-        <div style="background:var(--surface,#fff); border:1px solid var(--border,#ddd); border-radius:18px; padding:1.25rem">
-          <span class="mono-label" style="color:var(--red)">04 · Paddle together</span>
-          <h3 style="margin:.35rem 0">RSVP and show up</h3>
-          <p>Once approved, RSVP to training and club events in TeamApp. You're part of the crew!</p>
-          <a href="{{ site.teamAppUrl }}" target="_blank" rel="noopener noreferrer">Open TeamApp {{ ic.icon("arrow-right",16) }}</a>
-        </div>
+      <li class="member-journey__step">
+        <span class="member-journey__number" aria-hidden="true">04</span>
+        <span class="member-journey__emoji" aria-hidden="true">📅</span>
+        <h3>Paddle together</h3>
+        <p>{{ club.membership.rsvp }}</p>
+        <a href="{{ site.teamAppUrl }}" target="_blank" rel="noopener noreferrer">Open TeamApp {{ ic.icon("arrow-right", 16) }}</a>
       </li>
     </ol>
-    <div style="border-left:4px solid var(--red); padding:.8rem 1rem; background:var(--surface,#fff); border-radius:0 12px 12px 0">
-      <strong>Still on your Dragon Pass?</strong> Your newbie support mentor can help confirm your seat at training. Paddlers group access comes after paid registration.
+    <div class="member-notes">
+      <p><strong>Still on your Dragon Pass?</strong> {{ club.trial.mentor }}</p>
+      <p>{{ club.membership.prices }}</p>
     </div>
-    <p style="margin-top:1rem">Questions or need financial support? <a href="mailto:newmembers@yarrariverdragons.com.au">Email our new member team</a> privately.</p>
+    <a class="member-affiliation" href="{{ site.dbvUrl }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ '/assets/dbv-logo.png' | url }}" alt="" width="40" height="40">
+      <span>{{ club.membership.affiliation }}</span>
+      {{ ic.icon("arrow-right", 18) }}
+    </a>
   </div>
 </section>
 
-<section class="section section--surface" id="regattas">
+<section class="section" id="new-member" aria-labelledby="member-channels-title">
+  <div class="container" id="club-channels">
+    <div class="divider mono-label">{{ ic.icon("message-circle", 16) }} Stay connected</div>
+    <h2 id="member-channels-title">Know where to look.</h2>
+    <div class="member-channels">
+      <article class="member-channel">
+        <span class="member-mark member-mark--teamapp" aria-hidden="true">{{ teamAppMark() }}</span>
+        <h3>{{ club.channels.teamapp.title }}</h3>
+        <p>{{ club.channels.teamapp.description }}</p>
+        <a href="{{ site.teamAppUrl }}" target="_blank" rel="noopener noreferrer">{{ club.channels.teamapp.actionLabel }} {{ ic.icon("arrow-right", 16) }}</a>
+      </article>
+      <article class="member-channel">
+        <span class="member-mark member-mark--filled" aria-hidden="true">{{ ic.icon("mail", 24) }}</span>
+        <h3>{{ club.channels.email.title }}</h3>
+        <p>{{ club.channels.email.description }}</p>
+        <a href="mailto:{{ site.memberEmail }}">{{ club.channels.email.actionLabel }} {{ ic.icon("arrow-right", 16) }}</a>
+      </article>
+      <article class="member-channel">
+        <span class="member-mark member-mark--facebook" aria-hidden="true">{{ facebookMark() }}</span>
+        <h3>{{ club.channels.facebook.title }}</h3>
+        <p>{{ club.channels.facebook.description }}</p>
+        <a href="{{ site.facebookGroupUrl }}" target="_blank" rel="noopener noreferrer">{{ club.channels.facebook.actionLabel }} {{ ic.icon("arrow-right", 16) }}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="regattas" aria-labelledby="regattas-title">
   <div class="container">
     <div class="divider mono-label">{{ ic.icon("calendar-event", 16) }} Race days</div>
-    <h2>Ready for a little race-day excitement?</h2>
-    <p>Dragon Boat Victoria hosts regattas and events throughout the season. Explore the official calendar to see what's coming up!</p>
-    <p class="mono-label">2026–27 DBV race season · Swipe to explore →</p>
-    <div role="region" aria-label="Dragon Boat Victoria upcoming regattas" tabindex="0" style="display:flex; overflow-x:auto; gap:1rem; padding:.5rem .2rem 1.25rem; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;">
-      <a href="https://www.dragonboatvictoria.com.au/events" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; flex:0 0 215px; min-height:220px; padding:1.25rem; border:1px solid var(--border); border-radius:16px; background:var(--surface, #fff); text-decoration:none; color:inherit; gap:.65rem; scroll-snap-align:start;">
-        <span class="mono-label" style="color:var(--red)">14 Nov 2026</span>
-        <span style="font-size:2.2rem" aria-hidden="true">🚣</span>
-        <strong>November Regatta · Corporate Games</strong>
-        <span style="margin-top:auto; font-size:.9rem;">📍 Maribyrnong River, Footscray</span>
-      </a>
-      <a href="https://www.dragonboatvictoria.com.au/events" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; flex:0 0 215px; min-height:220px; padding:1.25rem; border:1px solid var(--border); border-radius:16px; background:var(--surface, #fff); text-decoration:none; color:inherit; gap:.65rem; scroll-snap-align:start;">
-        <span class="mono-label" style="color:var(--red)">21–22 Nov 2026</span>
-        <span style="font-size:2.2rem" aria-hidden="true">🏆</span>
-        <strong>Cross Border Championships</strong>
-        <span style="margin-top:auto; font-size:.9rem;">📍 Gateway Lake, Albury/Wodonga</span>
-      </a>
-      <a href="https://www.dragonboatvictoria.com.au/events" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; flex:0 0 215px; min-height:220px; padding:1.25rem; border:1px solid var(--border); border-radius:16px; background:var(--surface, #fff); text-decoration:none; color:inherit; gap:.65rem; scroll-snap-align:start;">
-        <span class="mono-label" style="color:var(--red)">24 Jan 2027</span>
-        <span style="font-size:2.2rem" aria-hidden="true">⛰️</span>
-        <strong>Mile High Regatta</strong>
-        <span style="margin-top:auto; font-size:.9rem;">📍 Rocky Valley Lake, Falls Creek</span>
-      </a>
-      <a href="https://www.dragonboatvictoria.com.au/events" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; flex:0 0 215px; min-height:220px; padding:1.25rem; border:1px solid var(--border); border-radius:16px; background:var(--surface, #fff); text-decoration:none; color:inherit; gap:.65rem; scroll-snap-align:start;">
-        <span class="mono-label" style="color:var(--red)">13–14 Feb 2027</span>
-        <span style="font-size:2.2rem" aria-hidden="true">🐉</span>
-        <strong>Lunar New Year Regatta</strong>
-        <span style="margin-top:auto; font-size:.9rem;">📍 National Water Sports Centre, Carrum</span>
-      </a>
-      <a href="https://www.dragonboatvictoria.com.au/events" target="_blank" rel="noopener noreferrer" style="display:flex; flex-direction:column; flex:0 0 215px; min-height:220px; padding:1.25rem; border:1px solid var(--border); border-radius:16px; background:var(--surface, #fff); text-decoration:none; color:inherit; gap:.65rem; scroll-snap-align:start;">
-        <span class="mono-label" style="color:var(--red)">6–7 Mar 2027</span>
-        <span style="font-size:2.2rem" aria-hidden="true">🥇</span>
-        <strong>Victorian Championships</strong>
-        <span style="margin-top:auto; font-size:.9rem;">📍 Barwon River, Geelong</span>
+    <div class="regatta-heading">
+      <div>
+        <h2 id="regattas-title">A little race-day excitement.</h2>
+        <p>Explore upcoming Dragon Boat Victoria regattas.</p>
+      </div>
+      <a class="regatta-source" href="{{ (dbv.sourceUrl or site.dbvEventsUrl) | escape }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ '/assets/dbv-logo.png' | url }}" alt="" width="36" height="36"> Full DBV calendar {{ ic.icon("arrow-right", 16) }}
       </a>
     </div>
-    <p style="font-size:.9rem;">Dates are from DBV's published calendar and can change. <a href="https://www.dragonboatvictoria.com.au/events" target="_blank" rel="noopener noreferrer">Check the latest DBV events</a>.</p>
-    <p><strong>Will YRD be there?</strong> Not necessarily! These are DBV events, not confirmed YRD entries. We may not attend every regatta. Check your registered email and TeamApp for confirmed club plans and RSVPs.</p>
+    {% if dbv.isStale %}
+      <p class="regatta-notice"><strong>These dates need a fresh check.</strong> Use the official DBV calendar for the latest information.</p>
+    {% endif %}
+    {% if dbv.events.length %}
+      <p class="regatta-scroll-hint mono-label">Swipe or scroll to explore <span aria-hidden="true">→</span></p>
+      <div class="regatta-carousel" role="region" aria-label="Dragon Boat Victoria upcoming regattas" tabindex="0">
+        {% for event in dbv.events %}
+        <a class="regatta-card{% if event.cancelled %} regatta-card--cancelled{% endif %}" href="{{ event.url | escape }}" target="_blank" rel="noopener noreferrer" data-event-start="{{ event.startDate | escape }}" data-event-end="{{ (event.endDate or event.startDate) | escape }}">
+          <time class="regatta-card__date mono-label" datetime="{{ event.startDate | escape }}">{{ event.dateLabel | escape }}</time>
+          <span class="regatta-card__emoji" aria-hidden="true">{{ event.emoji | escape }}</span>
+          {% if event.cancelled %}<span class="regatta-card__status">Cancelled</span>{% endif %}
+          <h3>{{ event.title | escape }}</h3>
+          <span class="regatta-card__location">{{ ic.icon("map-pin", 17) }} {{ event.location | escape }}</span>
+          <span class="regatta-card__action">View DBV details {{ ic.icon("arrow-right", 16) }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="regatta-notice">No upcoming regattas are listed here right now. <a href="{{ (dbv.sourceUrl or site.dbvEventsUrl) | escape }}" target="_blank" rel="noopener noreferrer">Check the official DBV calendar</a>.</p>
+    {% endif %}
+    {% if dbv.lastCheckedAt %}<p class="regatta-checked">Last checked: <time datetime="{{ dbv.lastCheckedAt | escape }}">{{ dbv.checkedLabel | escape }}</time>. Dates can change.</p>{% endif %}
+    <p class="member-attendance"><strong>Will YRD be there?</strong> {{ club.attendanceNote }}</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section member-help">
   <div class="container">
     <h2>Need a hand?</h2>
-    <p>Questions about joining, TeamApp or your next training session? We're happy to help.</p>
-    <a class="btn btn--ghost" href="mailto:newmembers@yarrariverdragons.com.au">Email our new member team {{ ic.icon("arrow-right", 16) }}</a>
+    <p>{{ club.membership.support }}</p>
+    <a class="btn btn--ghost" href="mailto:{{ site.memberEmail }}">Email our member team {{ ic.icon("arrow-right", 16) }}</a>
   </div>
 </section>

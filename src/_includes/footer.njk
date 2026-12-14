@@ -5,7 +5,7 @@
     <p>
       <a href="{{ '/contact-us/' | url }}">Contact</a>
       &middot;
-      <a href="{{ '/members/' | url }}">Members</a>
+      <a href="{{ site.membershipUrl | url }}">Members</a>
       &middot;
       <a href="mailto:{{ site.email }}">{{ ic.icon("mail", 16) }} {{ site.email }}</a>
       {% if site.email == "TODO" %}<span class="placeholder-tag">content coming soon</span>{% endif %}

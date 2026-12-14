@@ -1,3 +1,5 @@
+import { normalize, bestFaq } from "./faq-match.mjs";
+
 const root = document.querySelector("[data-chatbot]");
 
 if (root) {
@@ -81,30 +83,25 @@ if (root) {
         // Only repository-maintained, expected navigation destinations are allowed.
         let destination;
         try { destination = new URL(action.href, window.location.origin); }
-        catch (_) { return item; }
-        if (![window.location.origin, "https://yarrariverdragons.com.au", "https://revolutionise.com.au"].includes(destination.origin)) return item;
+        catch (_) { destination = null; }
+        const allowedOrigins = [window.location.origin, "https://yarrariverdragons.com.au", "https://revolutionise.com.au", "https://yrd.teamapp.com", "https://www.facebook.com", "https://www.dragonboatvictoria.com.au", "https://maps.app.goo.gl"];
+        if (destination && allowedOrigins.includes(destination.origin)) {
         link.href = destination.href;
         link.textContent = action.label || "Open link";
+        if (["trial", "membership"].includes(action.registrationKind)) link.dataset.registrationKind = action.registrationKind;
         if (destination.origin !== window.location.origin) {
           link.target = "_blank";
           link.rel = "noopener";
         }
         link.addEventListener("click", () => track("chat_action_clicked", { intent: action.intent || "answer_link" }));
         item.appendChild(link);
+        }
       }
     }
 
     messages.appendChild(item);
     messages.scrollTop = messages.scrollHeight;
     return item;
-  }
-
-  function normalize(value) {
-    return value.toLowerCase().replace(/[^a-z0-9\s']/g, " ").replace(/\s+/g, " ").trim();
-  }
-
-  function tokens(value) {
-    return new Set(normalize(value).split(" ").filter((word) => word.length > 2));
   }
 
   function smallTalk(question) {
@@ -132,37 +129,6 @@ if (root) {
       });
     }
     return knowledgePromise;
-  }
-
-  function bestFaq(question, facts) {
-    const q = normalize(question);
-    const qTokens = tokens(question);
-    let best = null;
-    let bestScore = 0;
-
-    for (const fact of facts) {
-      let score = 0;
-
-      for (const pattern of fact.patterns || []) {
-        const p = normalize(pattern);
-        if (q === p) score += 20;
-        else if (p.length >= 5 && q.includes(p)) score += 10;
-      }
-
-      for (const keyword of fact.keywords || []) {
-        const k = normalize(keyword);
-        if (q === k) score += 8;
-        else if (k.includes(" ") && q.includes(k)) score += 5;
-        else if (!k.includes(" ") && qTokens.has(k)) score += 3;
-      }
-
-      if (score > bestScore) {
-        best = fact;
-        bestScore = score;
-      }
-    }
-
-    return { fact: best, score: bestScore };
   }
 
   async function handleQuestion(rawQuestion) {

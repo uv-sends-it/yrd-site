@@ -14,6 +14,7 @@
     if (element.closest(".mobile-join-cta")) return "mobile_sticky";
     if (element.closest(".footer")) return "footer";
     if (element.closest(".gallery-panel")) return "gallery";
+    if (element.closest("#member-actions")) return "member_actions";
     return location.pathname;
   }
 
@@ -49,29 +50,47 @@
     if (!link) return;
 
     var href = link.href || "";
+    var destination;
+    try { destination = new URL(href); } catch (_) { return; }
     var source = sourceFor(link);
 
-    if (href.includes("revolutionise.com.au/yarrariver/registration")) {
-      track("dragon_pass_clicked", { source: source });
+    if (destination.hostname === "revolutionise.com.au" && destination.pathname.startsWith("/yarrariver/registration")) {
+      var isMembership = link.dataset.registrationKind === "membership";
+      track(isMembership ? "membership_registration_clicked" : "dragon_pass_clicked", { source: source });
       return;
     }
 
-    if (link.pathname === "/join/" || link.pathname.endsWith("/join/")) {
+    if (destination.origin === location.origin && destination.pathname === "/membership/") {
+      track("membership_guide_clicked", { source: source });
+      return;
+    }
+
+    if (destination.origin === location.origin && destination.pathname === "/join/") {
       track("join_info_clicked", { source: source });
       return;
     }
 
-    if (href.includes("events_subscriptions/help")) {
-      track("calendar_subscribed", { source: source });
+    if (destination.hostname === "yrd.teamapp.com" && destination.pathname === "/events_subscriptions/help") {
+      track("calendar_subscription_help_clicked", { source: source });
       return;
     }
 
-    if (href.includes("instagram.com/")) {
+    if (["instagram.com", "www.instagram.com"].includes(destination.hostname)) {
       track("instagram_clicked", { source: source });
       return;
     }
 
-    if (href.includes("teamapp.com/")) {
+    if (["facebook.com", "www.facebook.com"].includes(destination.hostname)) {
+      track(destination.pathname.startsWith("/share/") || destination.pathname.startsWith("/groups/") ? "facebook_group_clicked" : "facebook_page_clicked", { source: source });
+      return;
+    }
+
+    if (["dragonboatvictoria.com.au", "www.dragonboatvictoria.com.au"].includes(destination.hostname)) {
+      track("dbv_clicked", { source: source, destination: /^\/events\/\d+/.test(destination.pathname) ? "event" : "calendar_or_home" });
+      return;
+    }
+
+    if (destination.hostname === "yrd.teamapp.com") {
       track("teamapp_clicked", { source: source });
       return;
     }

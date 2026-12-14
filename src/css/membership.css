@@ -1,0 +1,107 @@
+.membership-hero { min-height: 440px; }
+
+.member-hub, #dragon-pass, #new-member, #club-channels, #regattas { scroll-margin-top: 6rem; }
+.member-intro { margin: 0 0 var(--space-5); color: var(--muted); }
+
+.member-actions { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: var(--space-3); }
+.member-action { display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 128px; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); color: var(--text); }
+.member-action:hover { border-color: var(--red-dark); text-decoration: none; }
+.member-action > .icon { flex: 0 0 auto; margin-left: auto; }
+.member-action__copy { display: grid; gap: 5px; }
+.member-action__copy strong { font-size: 1.05rem; line-height: 1.35; }
+.member-action__copy > span { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.member-action--primary { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
+.member-action--primary:hover { color: var(--white); background: #971519; }
+.member-action--primary .member-action__copy > span { color: var(--white); }
+.member-mark { width: 40px; height: 40px; flex: 0 0 40px; display: inline-grid; place-items: center; color: var(--red-dark); }
+.member-mark img { width: 40px; height: 40px; object-fit: contain; display: block; }
+.member-mark--filled { border-radius: 50%; background: var(--red-dark); color: var(--white); }
+.member-action--primary .member-mark--teamapp { border-radius: 50%; background: var(--white); padding: 3px; }
+.member-action--primary .member-mark--teamapp img { width: 34px; height: 34px; }
+.member-mark--facebook svg { width: 40px; height: 40px; }
+.member-quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: var(--space-3); }
+.member-quick-links a { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; font-size: .95rem; font-weight: 700; color: var(--red-dark); }
+.member-quick-links__facebook { display: inline-flex; }
+.member-calendar-note { max-width: 80ch; color: var(--muted); font-size: .85rem; margin: var(--space-3) 0 0; }
+
+.member-journey { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.member-journey::before { content: ""; position: absolute; top: 28px; left: 28px; right: 28px; height: 2px; background: var(--red-dark); opacity: .25; }
+.member-journey__step { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.member-journey__number { position: absolute; right: 0; top: 10px; color: var(--red-dark); background: var(--surface); padding-left: var(--space-2); font-weight: 800; font-size: .8rem; letter-spacing: .06em; }
+.member-journey__emoji { position: relative; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: var(--space-4); border: 1px solid var(--border); border-radius: 50%; background: var(--white); font-size: 1.7rem; }
+.member-journey__step h3 { margin: 0 0 var(--space-2); font-size: 1.2rem; line-height: 1.35; }
+.member-journey__step p { margin: 0 0 var(--space-2); color: var(--muted); }
+.member-journey__step > a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-top: auto; font-size: .9rem; font-weight: 700; color: var(--red-dark); }
+.member-journey__step > a .icon { flex: 0 0 auto; }
+.member-notes { margin-top: var(--space-5); padding: var(--space-3) var(--space-4); border-left: 3px solid var(--red-dark); background: var(--white); }
+.member-notes p { margin: 0; font-size: .95rem; }
+.member-notes p + p { margin-top: var(--space-2); color: var(--muted); }
+.member-affiliation { display: flex; align-items: center; gap: 12px; max-width: 720px; min-height: 48px; margin-top: var(--space-4); color: var(--text); font-size: .95rem; }
+.member-affiliation:hover { color: var(--red-dark); }
+.member-affiliation img { width: 40px; height: 40px; object-fit: contain; flex: 0 0 40px; }
+.member-affiliation > .icon { flex: 0 0 auto; color: var(--red-dark); }
+
+.member-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
+.member-channel { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.member-channel h3 { font-size: 1.25rem; margin: var(--space-3) 0 var(--space-2); }
+.member-channel p { margin: 0 0 var(--space-2); color: var(--muted); }
+.member-channel a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-top: auto; font-size: .95rem; font-weight: 700; color: var(--red-dark); }
+.member-channel a .icon { flex: 0 0 auto; }
+
+.regatta-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.regatta-heading h2 { margin-bottom: var(--space-2); }
+.regatta-heading p { color: var(--muted); }
+.regatta-source { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; flex-shrink: 0; font-size: .9rem; font-weight: 700; color: var(--red-dark); }
+.regatta-source img { width: 36px; height: 36px; object-fit: contain; }
+.regatta-scroll-hint { margin: var(--space-3) 0 0; color: var(--muted); }
+.regatta-carousel { display: flex; gap: var(--space-3); overflow-x: auto; padding: var(--space-3) 3px var(--space-4); scroll-snap-type: x mandatory; scrollbar-color: var(--red-dark) var(--surface-2); scrollbar-width: thin; }
+.regatta-card { flex: 0 0 242px; display: flex; flex-direction: column; gap: 12px; min-height: 292px; padding: var(--space-4); color: var(--text); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); scroll-snap-align: start; }
+.regatta-card:hover { color: var(--text); border-color: var(--red-dark); text-decoration: none; }
+.regatta-card__date { color: var(--red-dark); }
+.regatta-card__emoji { font-size: 2.3rem; line-height: 1.2; }
+.regatta-card h3 { font-size: 1.15rem; line-height: 1.35; margin: 0; }
+.regatta-card__location { display: flex; gap: 6px; margin-top: auto; color: var(--muted); font-size: .9rem; }
+.regatta-card__location .icon { flex: 0 0 auto; margin-top: 2px; }
+.regatta-card__action { display: flex; align-items: center; gap: 6px; color: var(--red-dark); font-size: .85rem; font-weight: 700; }
+.regatta-card__status { align-self: flex-start; background: var(--red-soft); color: var(--red-dark); border-radius: 4px; padding: 3px 7px; font-size: .8rem; font-weight: 700; }
+.regatta-notice { padding: var(--space-3); background: var(--white); border-left: 3px solid var(--red-dark); }
+.regatta-checked { margin: var(--space-2) 0; color: var(--muted); font-size: .85rem; }
+.member-attendance { max-width: 82ch; margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--border); font-size: .95rem; }
+.member-help p { max-width: 62ch; }
+
+@media (max-width: 1050px) {
+  .member-actions { grid-template-columns: 1fr 1fr; }
+  .member-action--primary { grid-column: 1 / -1; min-height: 100px; }
+}
+
+@media (max-width: 820px) {
+  .member-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+  .member-journey::before { display: none; }
+  .member-channels { gap: var(--space-4); }
+  .regatta-heading { flex-direction: column; gap: 0; }
+}
+
+@media (max-width: 640px) {
+  .membership-hero { min-height: 430px; }
+  .member-actions { grid-template-columns: 1fr; gap: 12px; }
+  .member-action { min-height: 98px; padding: 20px 16px; }
+  .member-action--primary { grid-column: auto; }
+  .member-quick-links { align-items: flex-start; flex-direction: column; gap: 0; }
+  .member-journey { grid-template-columns: 1fr; gap: 0; }
+  .member-journey__step { min-height: 168px; padding: 0 0 28px 76px; }
+  .member-journey__step:not(:last-child)::before { content: ""; position: absolute; top: 56px; bottom: 0; left: 27px; width: 2px; background: var(--border-strong); }
+  .member-journey__emoji { position: absolute; left: 0; top: 0; margin: 0; }
+  .member-journey__number { display: none; }
+  .member-journey__step:last-child { min-height: 0; padding-bottom: 0; }
+  .member-journey__step > a { margin-top: 0; }
+  .member-notes { padding: var(--space-3); }
+  .member-affiliation { align-items: flex-start; }
+  .member-affiliation > .icon { margin-top: 10px; }
+  .member-channels { grid-template-columns: 1fr; gap: var(--space-4); }
+  .member-channel { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
+  .member-channel .member-mark { grid-column: 1; grid-row: 1 / 4; }
+  .member-channel h3 { grid-column: 2; margin-top: 0; }
+  .member-channel p, .member-channel a { grid-column: 2; }
+  .regatta-card { flex-basis: 238px; }
+  .member-help .btn { width: 100%; }
+}

@@ -3,7 +3,8 @@ name: UI checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'site/**']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,23 +18,21 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - name: Install Playwright test runner
-        run: npm install --no-save --package-lock=false @playwright/test@1.63.0
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Verify TeamApp calendar ordering
-        run: node --test tests/calendar.test.mjs tests/arrival-guidance.test.mjs
+      - name: Verify calendars and shared club data
+        run: npm test
 
       - name: Interaction and responsive checks
-        run: npx playwright test tests/site.spec.js tests/chat.spec.js
+        run: npm run test:ui
 
       - name: Restore visual baseline
         id: visual-baseline
         uses: actions/cache@v4
         with:
           path: tests/**/*-snapshots
-          key: yrd-visual-baseline-${{ runner.os }}-v5
+          key: yrd-visual-baseline-${{ runner.os }}-v6
 
       - name: Establish visual baseline
         if: steps.visual-baseline.outputs.cache-hit != 'true'
@@ -42,6 +41,15 @@ jobs:
       - name: Compare visual baseline
         if: steps.visual-baseline.outputs.cache-hit == 'true'
         run: npx playwright test tests/visual.spec.js
+
+      - name: Upload rendered page screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-pages
+          path: tests/**/*-snapshots/*.png
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload Playwright report on failure
         if: failure()

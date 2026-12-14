@@ -1,0 +1,36 @@
+{
+  "sourceUrl": "https://www.dragonboatvictoria.com.au/events",
+  "lastCheckedAt": "2026-12-14T10:50:18.700Z",
+  "events": [
+    {
+      "id": "dbv-361757",
+      "title": "January 'Mile High' Regatta - Falls Creek",
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "location": "Rocky Valley Lake, Falls Creek",
+      "url": "https://www.dragonboatvictoria.com.au/events/361757",
+      "emoji": "⛰️",
+      "cancelled": false
+    },
+    {
+      "id": "dbv-361758",
+      "title": "February 'Lunar New Year' Regatta - Carrum",
+      "startDate": "2027-02-13",
+      "endDate": "2027-02-14",
+      "location": "National Water Sports Centre, Carrum",
+      "url": "https://www.dragonboatvictoria.com.au/events/361758",
+      "emoji": "🐉",
+      "cancelled": false
+    },
+    {
+      "id": "dbv-361759",
+      "title": "March Regatta - Vic Champs",
+      "startDate": "2027-03-06",
+      "endDate": "2027-03-07",
+      "location": "Barwon River Geelong",
+      "url": "https://www.dragonboatvictoria.com.au/events/361759",
+      "emoji": "🏆",
+      "cancelled": false
+    }
+  ]
+}

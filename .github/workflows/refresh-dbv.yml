@@ -1,0 +1,61 @@
+name: Refresh DBV calendar
+
+on:
+  schedule:
+    - cron: "17 8 * * 1"
+      timezone: Australia/Melbourne
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/refresh-dbv.yml
+      - scripts/sync-dbv-events.mjs
+      - lib/dbv-events.cjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dbv-calendar-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check calendar importer
+        run: node --test tests/dbv-events.test.mjs
+      - name: Refresh public DBV regattas
+        run: npm run refresh:dbv
+      - name: Check updated content
+        run: |
+          npm run build
+          npm run check:site
+          npm run check:calendar
+      - name: Save verified calendar
+        run: |
+          git add content/dbv-events.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh verified DBV regatta calendar"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Explain failed refresh
+        if: failure()
+        run: echo "The refresh failed. The last saved calendar remains available; check this run before retrying." >> "$GITHUB_STEP_SUMMARY"

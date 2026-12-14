@@ -14,9 +14,7 @@ permalink: /join/
     <h1 class="hero__title">Your first session is</h1>
     <span class="brush">free.</span>
     <p class="hero__lead">
-      No boat, no paddle, no experience &mdash; just show up. A Dragon Pass gets you a full month
-      of training with the club before you decide whether to join. Wear clothes you can move
-      and get wet in, bring a water bottle and a towel; we supply the boat, paddles, and PFDs.
+      {{ club.trial.summary }} Register first, then confirm your first session with your mentor.
     </p>
     <div class="hero__ctas">
       {{ cta.ctaDragonPass("Get your Dragon Pass", site.dragonPassUrl) }}
@@ -34,7 +32,7 @@ permalink: /join/
         <h2>Session cancelled</h2>
         <p>Check TeamApp or Facebook for the latest update.</p>
         {% else %}
-        <h2>{{ next.day }} &middot; {{ next.time }}</h2>
+        <h2>{{ next.day }}{% if next.time %} &middot; {{ next.time }}{% endif %}</h2>
         <p>{{ next.notes }}</p>
         {% endif %}
       </div>
@@ -53,7 +51,7 @@ permalink: /join/
         <span class="first-session__number">01</span>
         <span class="first-session__icon">{{ ic.icon("calendar-event", 24) }}</span>
         <h3>Get your Dragon Pass</h3>
-        <p>Register once online. Your first month of club training is free.</p>
+        <p>{{ club.trial.summary }}</p>
       </li>
       <li class="first-session__step reveal">
         <span class="first-session__number">02</span>
@@ -97,7 +95,7 @@ permalink: /join/
     <div class="card-grid">
       <div class="card reveal">
         <h3>Facilities</h3>
-        <p>The Community Boating Hub has toilets, change rooms, showers, and lockers/storage available.</p>
+        <p>{{ club.facilities }}</p>
       </div>
       <div class="card reveal">
         <h3>Health & accessibility</h3>
@@ -105,7 +103,7 @@ permalink: /join/
       </div>
       <div class="card reveal">
         <h3>Weather & cancellations</h3>
-        <p>If a session is cancelled, members will be updated in TeamApp and/or on the YRD Facebook page. If conditions look uncertain, check for an update before leaving home.</p>
+        <p>{{ club.cancellation }}</p>
       </div>
     </div>
   </div>

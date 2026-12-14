@@ -4,31 +4,94 @@ seoTitle: Dragon Boating Photos in Melbourne | Yarra River Dragons
 description: See real Yarra River Dragons training, racing and crew moments on the water in Melbourne.
 layout: base.njk
 permalink: /gallery/
+extraStyles:
+  - /css/gallery.css
+extraScripts:
+  - /assets/gallery.js
 ---
 {% import "icon.njk" as ic %}
 <section class="hero" style="background-image: url('{{ '/assets/photo-hero-4.jpg' | url }}'); min-height: 360px;">
   <div class="hero__inner">
-    <span class="eyebrow mono-label">{{ ic.icon("brand-instagram", 16) }} @{{ site.instagramHandle }}</span>
+    <span class="eyebrow mono-label">{{ ic.icon("sailboat", 16) }} Life with the crew</span>
     <h1 class="hero__title">Gallery</h1>
-    <p class="hero__lead">See what training and race day look like.</p>
+    <p class="hero__lead">A closer look at life on the water.</p>
+    <div class="hero__ctas"><a class="btn btn--primary" href="#club-photos">Explore the photos {{ ic.icon("arrow-right", 16) }}</a></div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="club-photos">
   <div class="container">
-    <div class="gallery-panel">
-      <div class="gallery-panel__intro">
-        <span class="mono-label">Club feed</span>
-        <h2>Life on the water.</h2>
-        <p>Training sessions, race days and crew moments from Yarra River Dragons.</p>
-      </div>
-      <div class="gallery-panel__embed">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/{{ site.instagramHandle }}/" data-instgrm-version="14"></blockquote>
-      </div>
-      <div class="gallery-panel__action">
-        <a class="btn btn--primary" href="https://instagram.com/{{ site.instagramHandle }}" target="_blank" rel="noopener">{{ ic.icon("brand-instagram", 16) }} Follow @{{ site.instagramHandle }} {{ ic.icon("arrow-right", 16) }}</a>
-      </div>
+    <div class="divider mono-label">{{ ic.icon("users", 16) }} Club photos</div>
+    <h2>One crew. Plenty of moments.</h2>
+    <p class="gallery-intro">Select a photo to explore. Use the arrows to see more.</p>
+    <div class="club-gallery" data-gallery>
+      {% for item in gallery.items %}
+      <a class="club-gallery__item" href="{{ item.src | url }}" data-gallery-open
+        data-media-type="{{ item.type }}" data-media-title="{{ item.title }}"
+        data-media-alt="{{ item.alt }}" data-media-caption="{{ item.caption }}"
+        {% if item.poster %}data-media-poster="{{ item.poster | url }}"{% endif %}
+        {% if item.captions %}data-media-captions="{{ item.captions | url }}"{% endif %}
+        aria-label="{% if item.type == 'video' %}Watch{% else %}View{% endif %} {{ item.title }}">
+        <img src="{{ (item.poster or item.src) | url }}" alt="{{ item.alt }}"
+          width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
+        <span class="club-gallery__label"><span>{{ item.title }}</span><span class="club-gallery__open" aria-hidden="true">{% if item.type == 'video' %}▶{% else %}＋{% endif %}</span></span>
+      </a>
+      {% endfor %}
     </div>
-    <script async src="https://www.instagram.com/embed.js"></script>
+    <noscript><p>Select a photo to open the original image.</p></noscript>
+  </div>
+</section>
+
+<dialog class="gallery-viewer" data-gallery-dialog aria-label="Club gallery" aria-describedby="gallery-viewer-caption">
+  <div class="gallery-viewer__header">
+    <p class="mono-label" data-gallery-count aria-live="polite"></p>
+    <button class="gallery-viewer__close" type="button" aria-label="Close gallery" data-gallery-close autofocus>{{ ic.icon("x", 22) }}</button>
+  </div>
+  <div class="gallery-viewer__stage" data-gallery-stage></div>
+  <p class="gallery-viewer__error" hidden data-gallery-error>This photo or video could not load. You can open the original below.</p>
+  <div class="gallery-viewer__footer">
+    <button class="gallery-viewer__arrow" type="button" aria-label="Previous photo or video" data-gallery-prev>←</button>
+    <div id="gallery-viewer-caption" class="gallery-viewer__caption" aria-live="polite">
+      <strong data-gallery-title></strong>
+      <p data-gallery-caption></p>
+      <a data-gallery-original>Open original</a>
+    </div>
+    <button class="gallery-viewer__arrow" type="button" aria-label="Next photo or video" data-gallery-next>→</button>
+  </div>
+</dialog>
+
+{% if gallery.social.length %}
+<section class="section section--surface" id="on-the-water">
+  <div class="container">
+    <div class="divider mono-label">{{ ic.icon("brand-instagram", 16) }} On the water</div>
+    <h2>A moment with the crew.</h2>
+    <p class="gallery-intro">Selected clips from our public posts. Load a preview to watch here.</p>
+    <div class="social-clips">
+      {% for post in gallery.social %}
+      <article class="social-clip" data-social-post data-provider="{{ post.provider }}" data-post-url="{{ post.url }}">
+        <div class="social-clip__intro">
+          <span class="mono-label">Crew archive · {{ post.dateLabel }}</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description }}</p>
+          <button class="btn btn--primary" type="button" data-social-load hidden>Load {{ post.providerLabel }} preview</button>
+          <p class="social-clip__privacy">Loading the preview connects to {{ post.providerLabel }}.</p>
+          <a href="{{ post.url }}" target="_blank" rel="noopener noreferrer">Open this reel on {{ post.providerLabel }} {{ ic.icon("arrow-right", 16) }}</a>
+        </div>
+        <div class="social-clip__preview" data-social-preview hidden></div>
+        <p class="social-clip__status" role="status" data-social-status></p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container gallery-follow">
+    <div><h2>More from the crew.</h2><p>Find our latest public photos and videos on social media.</p></div>
+    <div class="gallery-follow__links">
+      <a class="btn btn--ghost" href="https://www.instagram.com/{{ site.instagramHandle }}/" target="_blank" rel="noopener noreferrer">{{ ic.icon("brand-instagram", 18) }} Instagram</a>
+      <a class="btn btn--ghost" href="{{ site.facebookPageUrl }}" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b8161b"/><path fill="#fff" d="M13.6 20v-7h2.3l.35-2.75H13.6V8.5c0-.8.22-1.34 1.35-1.34h1.44V4.7a19 19 0 0 0-2.1-.11c-2.08 0-3.5 1.27-3.5 3.6v2.06H8.45V13h2.34v7z"/></svg> Facebook</a>
+    </div>
   </div>
 </section>

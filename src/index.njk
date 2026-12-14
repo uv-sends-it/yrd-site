@@ -3,9 +3,10 @@ title: Home
 seoTitle: Try Dragon Boating in Melbourne | Yarra River Dragons
 description: Try dragon boating on the Yarra in Docklands, Melbourne. No experience needed, first month free. Meet a friendly crew and find your first session.
 layout: base.njk
+extraStyles:
+  - /css/gallery.css
 ---
 {% import "cta-dragonpass.njk" as cta %}
-{% import "photo-card.njk" as photo %}
 {% import "icon.njk" as ic %}
 
 <section class="hero hero--photo-seo" style="background-image: url('{{ '/assets/photo-hero-4.jpg' | url }}');">
@@ -16,7 +17,6 @@ layout: base.njk
     <span class="brush">Train as one crew.</span>
     <p class="hero__lead">
       {{ site.bridgeLine }}
-      {% if site.tagline.startsWith("TODO") %}<span class="placeholder-tag">content coming soon</span>{% endif %}
     </p>
     <div class="hero__ctas">
       {{ cta.ctaDragonPass(null, site.dragonPassUrl) }}
@@ -86,7 +86,7 @@ layout: base.njk
       <h3>Session cancelled</h3>
       <p>Check TeamApp or Facebook for the latest update.</p>
       {% else %}
-      <h3>{{ next.day }} &middot; {{ next.time }}</h3>
+      <h3>{{ next.day }}{% if next.time %} &middot; {{ next.time }}{% endif %}</h3>
       <p>{{ next.notes }}</p>
       {% endif %}
     </div>
@@ -102,12 +102,6 @@ layout: base.njk
 
 <section class="section">
   <div class="container">
-    <div class="divider mono-label">{{ ic.icon("users", 16) }} Life on the water</div>
-    <div class="photo-cluster">
-      {{ photo.photoCard("photo-card--1", "/assets/photo-hero-2.jpg") }}
-      {{ photo.photoCard("photo-card--2", "/assets/photo-about.jpg") }}
-      {{ photo.photoCard("photo-card--3", "/assets/photo-hero-4.jpg") }}
-    </div>
-    <p><a href="{{ '/gallery/' | url }}">See more on Instagram {{ ic.icon("arrow-right", 16) }}</a></p>
+    {% include "gallery-preview.njk" %}
   </div>
 </section>

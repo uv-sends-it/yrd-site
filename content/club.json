@@ -1,0 +1,36 @@
+{
+  "trial": {
+    "summary": "Your Dragon Pass gives you one free month of training with YRD.",
+    "mentor": "Your newbie support mentor will contact you by text or email and help confirm your seat before each session.",
+    "access": "Paddlers group access comes after your Dragon Pass and paid registration, once the club approves your request."
+  },
+  "membership": {
+    "summary": "Finished your Dragon Pass? Choose a paid membership in the registration portal to keep paddling with YRD.",
+    "prices": "Membership options and current fees are shown in the registration portal. Fees vary by category.",
+    "support": "Questions about joining or financial support? Contact our new member team privately.",
+    "rsvp": "Once approved, RSVP to your next training session or club event in TeamApp.",
+    "affiliation": "Your membership includes registration with Dragon Boat Victoria."
+  },
+  "channels": {
+    "teamapp": {
+      "title": "TeamApp",
+      "description": "After paid registration, join YRD on TeamApp and request the Paddlers group. Once approved, RSVP to training and club events.",
+      "actionLabel": "Open TeamApp"
+    },
+    "email": {
+      "title": "Your inbox",
+      "description": "Regatta plans, newsletters and event updates go to the email you used for membership registration.",
+      "actionLabel": "Email the member team"
+    },
+    "facebook": {
+      "title": "Facebook group",
+      "description": "Join the YRD Facebook group for club updates, photos and crew moments.",
+      "actionLabel": "Join the Facebook group"
+    }
+  },
+  "attendanceNote": "These are DBV events, not confirmed YRD entries. We may not attend every regatta. Check your registered email and TeamApp for confirmed club plans and RSVPs.",
+  "calendarHelp": "Subscribe to the YRD calendar from TeamApp. Updates can take a few hours, so check TeamApp for changes before travelling.",
+  "cancellation": "Check TeamApp, club email or the public YRD Facebook page for cancellations before travelling. Dragon Pass paddlers should confirm with their mentor.",
+  "facilities": "The Community Boating Hub has toilets, change rooms, showers and lockers/storage.",
+  "gear": "Wear clothes and shoes that can get wet. Bring water, a towel and sun protection. We provide the paddle and PFD."
+}
