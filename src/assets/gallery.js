@@ -5,6 +5,8 @@
   var links = Array.from(document.querySelectorAll("[data-gallery-open]"));
 
   if (dialog && typeof dialog.showModal === "function" && links.length) {
+    var fallbackNote = document.querySelector("[data-gallery-fallback]");
+    if (fallbackNote) fallbackNote.hidden = true;
     var stage = dialog.querySelector("[data-gallery-stage]");
     var title = dialog.querySelector("[data-gallery-title]");
     var caption = dialog.querySelector("[data-gallery-caption]");

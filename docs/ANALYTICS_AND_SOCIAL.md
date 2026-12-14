@@ -4,8 +4,8 @@
 
 ### Visitor journey analytics
 
-The site is wired for Umami, but analytics remains off until a website ID is supplied in
-`content/site.json`.
+The site loads Umami using the website ID in `content/site.json`. See
+[member content and tracking](MEMBER_CONTENT.md) for the member journey events and their limits.
 
 Umami is used because the site needs lightweight acquisition + behaviour data rather than a
 marketing stack. Page views provide the path through the site. The additional events capture:
@@ -15,7 +15,9 @@ marketing stack. Page views provide the path through the site. The additional ev
 - `page_left` with the deepest tracked scroll point.
 - `join_info_clicked`.
 - `dragon_pass_clicked`.
-- `calendar_subscribed`.
+- `membership_registration_clicked` and `membership_guide_clicked`.
+- `calendar_subscription_help_clicked` (opens instructions, not a completed subscription).
+- `facebook_group_clicked`, `facebook_page_clicked` and `dbv_clicked`.
 - `teamapp_clicked`.
 - `instagram_clicked`.
 - `chat_opened`, `chat_question_asked` and `chat_answered`.
@@ -46,13 +48,12 @@ consider a short, reviewed replay/heatmap study and keep chat/contact inputs exc
 
 ## Ask YRD
 
-Common newcomer questions are answered immediately from `src/assets/assistant.json`. This is
-the authoritative public FAQ layer.
+Newcomer and member questions use the generated `/assets/assistant.json` file. Its answers combine
+shared club guidance, links and calendar data with the FAQ phrases in `content/assistant.json`.
+See [member content](MEMBER_CONTENT.md) before editing answers.
 
-If no FAQ match is strong enough, Ask YRD can use Llama 3.2 1B Instruct q4f16 locally in
-WebGPU-capable browsers. The model is lazy-loaded and receives only the current question plus
-the reviewed YRD facts. Common FAQ answers never wait for the model. If local inference is
-unavailable or cannot answer from those facts, the assistant uses the minimal contact fallback.
+The current chatbot matches reviewed FAQ answers. It does not load a language model. If no
+answer matches, it offers the contact form.
 
 The contact form contains only name, email and query/feedback. It posts through FormSubmit to
 `admin@yarrariverdragons.com.au`. FormSubmit requires the club to confirm that address after
@@ -82,8 +83,10 @@ Example:
 }
 ```
 
-The GitHub Action creates platform-specific tracked links and sends a single JSON payload to an
-Activepieces webhook. The payload always sets `approval_required: true`.
+The GitHub Action creates platform-specific tracked links. It sends the payload only when an
+Activepieces webhook is configured. This file describes the intended flow; a repository workflow
+alone does not prove that connected social accounts or publishing are active. The payload sets
+`approval_required: true`, but the receiving flow must enforce that approval.
 
 ### Activepieces flow
 
