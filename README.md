@@ -1,5 +1,7 @@
 # Yarra River Dragons
 
+Picking this up in a new session? Start with [HANDOFF.md](HANDOFF.md) for the resume prompt, current priorities and verification steps.
+
 Static site for yarrariverdragons.com.au, built with [Eleventy](https://www.11ty.dev/).
 
 ## Develop
