@@ -12,12 +12,12 @@
   <meta property="og:title" content="{{ seoTitle or (title + " — " + site.clubName) }}">
   <meta property="og:description" content="{{ description or site.tagline }}">
   <meta property="og:url" content="{{ site.canonicalUrl }}{{ canonicalPath or page.url }}">
-  <meta property="og:image" content="{{ site.canonicalUrl }}/assets/photo-hero-4.jpg">
+  <meta property="og:image" content="{{ site.canonicalUrl }}{{ socialImage or '/assets/photo-hero-4.jpg' }}">
   <meta property="og:image:alt" content="Yarra River Dragons team paddling together in Melbourne">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ seoTitle or (title + " — " + site.clubName) }}">
   <meta name="twitter:description" content="{{ description or site.tagline }}">
-  <meta name="twitter:image" content="{{ site.canonicalUrl }}/assets/photo-hero-4.jpg">
+  <meta name="twitter:image" content="{{ site.canonicalUrl }}{{ socialImage or '/assets/photo-hero-4.jpg' }}">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,7 +52,7 @@
         "description": "{{ description or site.tagline }}",
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "{{ site.canonicalUrl }}/assets/photo-hero-4.jpg"
+          "url": "{{ site.canonicalUrl }}{{ socialImage or '/assets/photo-hero-4.jpg' }}"
         },
         "isPartOf": { "@id": "{{ site.canonicalUrl }}/#website" }
       },

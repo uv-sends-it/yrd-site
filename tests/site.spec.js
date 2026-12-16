@@ -156,7 +156,7 @@ test("homepage uses truthful metrics and discoverable social preview metadata", 
   await page.goto("/");
   await expect(page.locator("[data-stroke-rate]")).toHaveCount(0);
   await expect(page.getByText("Current stroke rate")).toHaveCount(0);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /photo-hero-4\.jpg$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /yrd-yarra-city\.webp$/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /max-image-preview:large/);
   await expect(page.locator('.hero img[alt*="Yarra River Dragons"]')).toHaveCount(1);
   const json = await page.locator('script[type="application/ld+json"]').textContent();
