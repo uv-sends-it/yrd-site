@@ -26,13 +26,13 @@ extraScripts:
     <p class="gallery-intro">Select a photo to explore. Use the arrows to see more.</p>
     <div class="club-gallery" data-gallery>
       {% for item in gallery.items %}
-      <a class="club-gallery__item" href="{{ item.src | url }}" data-gallery-open
+      <a class="club-gallery__item" href="{{ item.src | url }}" data-gallery-open data-photo-id="{{ item.id }}"
         data-media-type="{{ item.type }}" data-media-title="{{ item.title }}"
         data-media-alt="{{ item.alt }}" data-media-caption="{{ item.caption }}"
         {% if item.poster %}data-media-poster="{{ item.poster | url }}"{% endif %}
         {% if item.captions %}data-media-captions="{{ item.captions | url }}"{% endif %}
         aria-label="{% if item.type == 'video' %}Watch{% else %}View{% endif %} {{ item.title }}">
-        <img src="{{ (item.poster or item.src) | url }}" alt="{{ item.alt }}"
+        <img data-photo-id="{{ item.id }}" src="{{ (item.poster or item.src) | url }}" alt="{{ item.alt }}"
           width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
         <span class="club-gallery__label"><span>{{ item.title }}</span><span class="club-gallery__open" aria-hidden="true">{% if item.type == 'video' %}▶{% else %}＋{% endif %}</span></span>
       </a>

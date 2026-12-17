@@ -56,13 +56,23 @@
 .gallery-home-preview__photos a:nth-child(2) { margin-top: 2rem; }
 .gallery-home-preview__photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-photo); }
 
+/* Match the new photographs without changing the original image files. */
+img[data-photo-id="crew-from-above"] { filter: brightness(1.02) contrast(1.18) saturate(1.12); }
+img[data-photo-id="life-on-the-yarra"] { filter: brightness(1.08) contrast(1.08) saturate(1.06); }
+.club-gallery__item img[data-photo-id="crew-from-above"] { aspect-ratio: 4 / 5; object-position: center 47%; }
+.club-gallery__item img[data-photo-id="life-on-the-yarra"] { aspect-ratio: 16 / 9; object-position: center; }
+.gallery-home-preview__photos img[data-photo-id="crew-from-above"] { object-position: center 47%; }
+@media (min-width: 761px) {
+  .club-gallery__item[data-photo-id="life-on-the-yarra"] { grid-column: span 2; }
+}
+
 @media (max-width: 760px) {
   .club-gallery { grid-template-columns: 1fr; gap: var(--space-5); }
   .club-gallery__item img { aspect-ratio: 3 / 2; }
   .social-clip { padding: var(--space-4); }
   .gallery-follow { align-items: flex-start; flex-direction: column; gap: var(--space-4); }
   .gallery-home-preview { grid-template-columns: 1fr; }
-  .gallery-home-preview__photos img { aspect-ratio: 4 / 3; }
+  .gallery-home-preview__photos img { aspect-ratio: 4 / 5; }
   .gallery-home-preview__photos a:nth-child(2) { margin-top: 0; }
 }
 

@@ -51,6 +51,7 @@
         }
       } else {
         media.alt = link.dataset.mediaAlt;
+        if (link.dataset.photoId) media.dataset.photoId = link.dataset.photoId;
       }
       media.addEventListener("error", function () { error.hidden = false; });
       stage.appendChild(media);

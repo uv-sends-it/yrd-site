@@ -29,6 +29,26 @@
       "title": "Race-day energy",
       "alt": "Yarra River Dragons in red and black paddling a race boat past trees beside the water.",
       "caption": "The crew in red and black."
+    },
+    {
+      "id": "crew-from-above",
+      "type": "image",
+      "src": "/assets/gallery/crew-from-above.webp",
+      "width": 786,
+      "height": 1536,
+      "title": "One rhythm from above",
+      "alt": "An overhead view of the Yarra River Dragons crew leaning into their paddle strokes together.",
+      "caption": "A different view of the crew working in time."
+    },
+    {
+      "id": "life-on-the-yarra",
+      "type": "image",
+      "src": "/assets/gallery/life-on-the-yarra.webp",
+      "width": 1536,
+      "height": 837,
+      "title": "Life on the Yarra",
+      "alt": "A Yarra River Dragons boat paddling along the river beneath Melbourne's bridges, with sunlight reflecting on the water.",
+      "caption": "A quiet view of paddling through the city."
     }
   ],
   "social": [

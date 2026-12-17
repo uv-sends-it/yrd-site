@@ -9,6 +9,10 @@ There is no automatic Instagram import or private TeamApp/Facebook group feed.
 - Three photographs already published on the YRD website: `photo-about.jpg`,
   `photo-hero-2.jpg` and `photo-hero-4.jpg`. Their descriptions were checked against
   the actual images. No dates or specific race venues are inferred.
+- Two additional club photos supplied by Ullas in December 2026: an overhead
+  view of the crew and a river view under the bridges. The overhead photo also
+  appears in the home page preview. Display crops and gentle colour adjustments
+  use CSS; the full images remain available in the viewer and original links.
 - One public reel by `@yarrariverdragons`, dated **19 April 2023**:
   https://www.instagram.com/reel/CrNx2a7ubNH/. Author and publication date were
   checked on 14 December 2026. It is labelled as an archive clip, not a recent post.

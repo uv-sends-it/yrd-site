@@ -9,9 +9,9 @@
   </div>
   <div class="gallery-home-preview__photos">
     {% for item in gallery.items %}
-    {% if loop.index <= 2 %}
+    {% if item.id == 'crew-in-time' or item.id == 'crew-from-above' %}
     <a href="{{ '/gallery/#club-photos' | url }}" aria-label="Explore the gallery: {{ item.title }}">
-      <img src="{{ (item.poster or item.src) | url }}" alt="{{ item.alt }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
+      <img data-photo-id="{{ item.id }}" src="{{ (item.poster or item.src) | url }}" alt="{{ item.alt }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
     </a>
     {% endif %}
     {% endfor %}
